@@ -11,7 +11,7 @@ Assuming the graphendemonstrator is already capable of visualizing your algorith
     * `forward()`: Visualizes the next step, if available
     * `backward()`: Visualizes the last step, if available
 
-    This is the difficult part. Check out the scripts/algorithms/bfs.gd script if you need a well documented example.
+    This is the difficult part. Check out the scripts/algorithms/dfs.gd script if you need a well documented example.
 
 4. Expand the controller: Inside the controllers script (The script can be found inside the scripts/control/controller.gd script) add a new mode for your algorithm to the modes enum and expand the `set_mode` method and the `process` loop to integrate the new mode. This can be done easily by copy-pasting the bfs handlers. I might come up with a cleaner way to do this in the future.
 5. Thats it. Now its time to test, test and test... Make sure everything works!
