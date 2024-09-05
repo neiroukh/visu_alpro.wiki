@@ -19,11 +19,11 @@ To explain the architecture lets go through every component:
 
 - **graph_manager**: The graph_manager provides an interface to add and remove vertices and edges, to select vertices and to move vertices. By itself the graph manager does nothing, as it does not receive any signals and does not own a process loop. 
 
-- **algorithms**: This is the parent node of every algorithm and is there just as an abstraction. An algorithm should divide its execution into meaningful steps, calculate and store these steps, and finally visualize the steps on command. To visualize a step the algorithm may manipulate the appearance of the graph (for example by changing the sprite or the labels of a vertex) and/or use its own GUI elements as long as these do not interfere with the upper_gui. To empower the controller to command the current algorithm to do stuff, every algorithm must implement these four methods:
-  * `algorithm() -> int`: Calculate the meaningful steps mentioned above and return the amount of steps calculated. The return value is important for the controller to display the current progress.
-  * `stop()`: Stop the algorithm and do a clean-up (for example by deactivating its GUI)
-  * `forward()`: Visualizes the next step, if available
-  * `backward()`: Visualizes the last step, if available
+THIS PART MIGHT DRASTICALLY CHANGED, AS I WANT TO GENERALIZE IT
+- **algorithms**: This is the parent node of every algorithm and is there just as an abstraction. An algorithm should divide its execution into meaningful steps, calculate and store these steps, and finally visualize the steps on command. To visualize a step the algorithm may manipulate the appearance of the graph (for example by changing the sprite or the labels of a vertex) and/or use its own GUI elements as long as these do not interfere with the upper_gui. To empower the controller to command the current algorithm to do stuff, every algorithm must implement these three methods:
+    * `init() -> int`: Calculate the meaningful steps mentioned above and return the amount of steps calculated. The return value is important for the controller to display the current progress.
+    * `stop()`: Stop the algorithm and do a clean-up (for example by deactivating own GUI)
+    * `visualize_step(step: int)`: Visualize the state of the algorithm at the step `step`
 
   Just like the graph manager, an algorithm does nothing by itself.
 
